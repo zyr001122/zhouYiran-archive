@@ -63,6 +63,8 @@ body {
   transform: translateY(-3px);
   filter: drop-shadow(0 2px 2px rgba(160, 60, 100, 0.16)) drop-shadow(0 9px 14px rgba(160, 60, 100, 0.16));
 }
+.folder .fb { fill: var(--folder-back); }
+.folder .ff { fill: var(--folder); }
 .folder:active svg { transform: scale(0.94); }
 .folder:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 6px; }
 .folder .lbl { font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; letter-spacing: -0.005em; }
@@ -88,15 +90,6 @@ body {
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="fold" viewBox="0 0 100 76">
-      <path d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z" fill="var(--folder-back)"/>
-      <path d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z" fill="var(--folder)"/>
-    </symbol>
-  </defs>
-</svg>
-
 <div class="screen">
   <div class="board">
     <div class="head">
@@ -105,11 +98,11 @@ body {
     </div>
 
     <ul class="folders">
-      <li><a class="folder f-archive" href="archive"><svg aria-hidden="true"><use href="#fold"/></svg><span class="lbl">archive<small>웨이보 초화</small></span></a></li>
-      <li><a class="folder f-douyin" href="douyin"><svg aria-hidden="true"><use href="#fold"/></svg><span class="lbl">douyin<small>도우인 기록</small></span></a></li>
-      <li><a class="folder f-profile" href="profile"><svg aria-hidden="true"><use href="#fold"/></svg><span class="lbl">profile<small>프로필 · 연표</small></span></a></li>
-      <li><a class="folder f-guide" href="guide"><svg aria-hidden="true"><use href="#fold"/></svg><span class="lbl">guide<small>입덕 가이드</small></span></a></li>
-      <li><a class="folder f-short" href="shortcut"><svg aria-hidden="true"><use href="#fold"/></svg><span class="lbl">shortcut<small>바로가기</small></span></a></li>
+      <li><a class="folder f-archive" href="archive"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">archive<small>웨이보 초화</small></span></a></li>
+      <li><a class="folder f-douyin" href="douyin"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">douyin<small>도우인 기록</small></span></a></li>
+      <li><a class="folder f-profile" href="profile"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">profile<small>프로필 · 연표</small></span></a></li>
+      <li><a class="folder f-guide" href="guide"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">guide<small>입덕 가이드</small></span></a></li>
+      <li><a class="folder f-short" href="shortcut"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">shortcut<small>바로가기</small></span></a></li>
     </ul>
   </div>
 
