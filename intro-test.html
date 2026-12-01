@@ -22,6 +22,7 @@
   --folder-back: #ee93ba;
   --pink: #F0577F;
   --pill: #fdeef3;
+  --pink-soft: #f4a3c4;
   --type: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
 }
 :root.dark { --bg: #17111a; --ink: #f0ece8; --muted: #9a8f95; --pill: #3a2430; color-scheme: dark; }
@@ -42,14 +43,17 @@ body {
 .board { width: 100%; container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 13cqw; padding: 22cqw 0 10cqw; }
 .head { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .title {
-  margin: 0; font-weight: 800; font-size: 19cqw; line-height: 0.86; letter-spacing: -0.065em;
+  margin: 0; font-weight: 600; font-size: 17.7cqw; line-height: 0.88; letter-spacing: -0.035em;
   text-align: center; white-space: nowrap; color: var(--ink);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 5px 14px rgba(0, 0, 0, 0.10);
 }
 .title span { display: block; }
+/* ARCHIVE만 연한 핑크 */
+.title .s { color: var(--pink-soft); }
 .credit { margin: 0; font-size: 11.5px; font-weight: 500; color: var(--muted); opacity: 0.55; letter-spacing: 0.02em; }
 
-.folders { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 7cqw; column-gap: 4cqw; justify-items: center; }
+.folders { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 7cqw; column-gap: 4cqw; }
+.folders li { display: flex; justify-content: center; min-width: 0; }
 .folder {
   width: 100%; max-width: 104px;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -69,6 +73,17 @@ body {
 .folder:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 6px; }
 .folder .lbl { font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; letter-spacing: -0.005em; }
 .folder .lbl small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; font-family: var(--type), 'Apple SD Gothic Neo', sans-serif; }
+/* 여섯 번째 칸: 아직 공개 안 한 잠긴 폴더 */
+button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
+.folder.locked .fb, .folder.locked .ff { opacity: .45; }
+.folder.locked .lk { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; }
+.folder.locked .lk-body { fill: #fff; }
+.folder.locked .lbl { color: var(--muted); }
+.folder.locked:hover svg, .folder.locked:focus-visible svg { transform: none; }
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--bg); font-size: 12.5px; font-weight: 500; padding: 9px 16px; border-radius: 99px; white-space: nowrap;
+  transition: opacity .2s ease, transform .2s ease; z-index: 10; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .bottom { margin-top: auto; padding: 8px 0 max(28px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; }
 .links { display: flex; justify-content: center; gap: 4px; }
@@ -84,7 +99,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .folder { animation: drop .5s cubic-bezier(.2,.8,.3,1.2) both; }
   .f-archive { animation-delay: .05s } .f-douyin { animation-delay: .12s } .f-profile { animation-delay: .19s }
-  .f-guide { animation-delay: .26s } .f-short { animation-delay: .33s }
+  .f-guide { animation-delay: .26s } .f-short { animation-delay: .33s } .f-soon { animation-delay: .40s }
   @keyframes drop { from { opacity: 0; transform: translateY(-10px) scale(.92); } }
 }
 </style>
@@ -93,7 +108,7 @@ body {
 <div class="screen">
   <div class="board">
     <div class="head">
-      <h1 class="title"><span>ZYR</span><span>ARCHIVE</span><span>HOME</span></h1>
+      <h1 class="title"><span>ZYR</span><span class="s">ARCHIVE</span><span>HOME</span></h1>
       <p class="credit">©VAz</p>
     </div>
 
@@ -103,6 +118,7 @@ body {
       <li><a class="folder f-profile" href="profile"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">profile<small>프로필 · 연표</small></span></a></li>
       <li><a class="folder f-guide" href="guide"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">guide<small>입덕 가이드</small></span></a></li>
       <li><a class="folder f-short" href="shortcut"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">shortcut<small>바로가기</small></span></a></li>
+      <li><button type="button" class="folder locked f-soon" id="soonFolder" aria-label="준비 중인 폴더"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/><path class="lk" d="M42 44v-6a8 8 0 0 1 16 0v6"/><rect class="lk-body" x="37" y="43" width="26" height="21" rx="4"/></svg><span class="lbl">soon<small>준비 중</small></span></button></li>
     </ul>
   </div>
 
@@ -127,5 +143,17 @@ body {
     </nav>
   </div>
 </div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// 잠긴 폴더를 누르면 안내 문구를 잠깐 보여줌
+(function () {
+  var b = document.getElementById('soonFolder'), t = document.getElementById('toast'), h;
+  b.addEventListener('click', function () {
+    t.textContent = '아직 준비 중이에요';
+    t.classList.add('show');
+    clearTimeout(h); h = setTimeout(function () { t.classList.remove('show'); }, 1800);
+  });
+})();
+</script>
 </body>
 </html>
