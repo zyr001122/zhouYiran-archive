@@ -2,11 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="icon" type="image/png" href="favicon-32.png" />
-<meta name="theme-color" content="#1a1216" />
+<meta name="theme-color" id="themeColorMeta" content="#ffffff" />
+<script>(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark');document.getElementById('themeColorMeta').setAttribute('content','#17111a');}}catch(e){}})();</script>
 <title>주익연(周翊然) 아카이브 · 웨이보 한국어 번역</title>
 <meta name="description" content="중국 배우 겸 레이서 주익연(周翊然)의 웨이보 초화 게시물과 팬 댓글 답장을 한국어로 번역해 모아둔 팬 아카이브입니다. 도우인 기록, 프로필, 입덕 가이드도 함께 정리합니다." />
 <meta property="og:title" content="ᴢʜᴏᴜʏɪʀᴀɴ ʜᴏᴍᴇ ✩⡱" />
@@ -17,18 +18,221 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="ᴢʜᴏᴜʏɪʀᴀɴ ʜᴏᴍᴇ ✩⡱" />
 <meta name="twitter:image" content="https://zyr-tz.com/og-thumbnail.jpg" />
-<script>location.replace("archive");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #ffffff;
+  --ink: #2a2729;
+  --muted: #8c8589;
+  --folder: #f6b0cd;
+  --folder-back: #ee93ba;
+  --pink: #F0577F;
+  --pill: #fdeef3;
+  --pink-soft: #f4a3c4;
+  --type: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+}
+:root.dark { --bg: #17111a; --ink: #f0ece8; --muted: #9a8f95; --pill: #3a2430; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+a { -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--type);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh; min-height: 100dvh;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; align-items: center;
+}
+.screen { width: 100%; max-width: 430px; flex: 1; display: flex; flex-direction: column; }
+
+.board { width: 100%; container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 13cqw; padding: 22cqw 0 10cqw; }
+.head { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.title {
+  margin: 0; font-weight: 600; font-size: 17.7cqw; line-height: 0.88; letter-spacing: -0.035em;
+  text-align: center; white-space: nowrap; color: var(--ink);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 5px 14px rgba(0, 0, 0, 0.10);
+}
+.title span { display: block; }
+/* ARCHIVE만 연한 핑크 */
+.title .s { color: var(--pink-soft); }
+.credit { margin: 0; font-size: 11.5px; font-weight: 500; color: var(--muted); opacity: 0.55; letter-spacing: 0.02em; }
+
+.folders { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 7cqw; column-gap: 4cqw; }
+.folders li { display: flex; justify-content: center; min-width: 0; }
+.folder {
+  width: 100%; max-width: 104px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 4px 0; text-decoration: none; color: var(--ink);
+}
+.folder svg {
+  width: 72%; height: auto; display: block; transition: transform .18s ease, filter .18s ease;
+  filter: drop-shadow(0 1px 1.5px rgba(160, 60, 100, 0.16)) drop-shadow(0 5px 9px rgba(160, 60, 100, 0.14));
+}
+.folder:hover svg, .folder:focus-visible svg {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 2px 2px rgba(160, 60, 100, 0.16)) drop-shadow(0 9px 14px rgba(160, 60, 100, 0.16));
+}
+.folder .fb { fill: var(--folder-back); }
+.folder .ff { fill: var(--folder); }
+.folder:active svg { transform: scale(0.94); }
+.folder:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 6px; }
+.folder .lbl { font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; letter-spacing: -0.005em; }
+.folder .lbl small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; font-family: var(--type), 'Apple SD Gothic Neo', sans-serif; }
+/* 여섯 번째 칸: 아직 공개 안 한 잠긴 폴더 */
+button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
+.folder.locked .fb, .folder.locked .ff { opacity: .45; }
+.folder.locked .lk { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; }
+.folder.locked .lk-body { fill: #fff; }
+.folder.locked .lbl { color: var(--muted); }
+
+/* 다가오는 일정: 가장 가까운 일정 하나만 보이고, 버튼으로 나머지를 펼치고 접음. 전부 가운데 정렬 */
+.sched { width: 100%; max-width: 300px; margin-top: -2cqw; text-align: center; }
+.sched-h { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); }
+.sched ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.sched li { font-size: 12.5px; line-height: 1.45; }
+.sched .d { display: block; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sched .next .d { color: var(--pink); font-weight: 600; }
+.sched .t { font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
+.sched-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.sched-more > div { overflow: hidden; }
+.sched-more ul { padding-top: 14px; }
+.sched.open .sched-more { grid-template-rows: 1fr; }
+.sched-tg { margin-top: 10px; background: none; border: 0; padding: 4px 10px; font: inherit; font-size: 11px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.sched-tg::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 2px 6px; border: solid currentColor; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); transition: transform .3s ease; }
+.sched.open .sched-tg::after { transform: rotate(-135deg); margin-bottom: -1px; }
+.sched-tg:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; border-radius: 6px; }
+.folder.locked:hover svg, .folder.locked:focus-visible svg { transform: none; }
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--bg); font-size: 12.5px; font-weight: 500; padding: 9px 16px; border-radius: 99px; white-space: nowrap;
+  transition: opacity .2s ease, transform .2s ease; z-index: 10; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.bottom { margin-top: auto; padding: 8px 0 max(28px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; }
+.links { display: flex; justify-content: center; gap: 4px; }
+.links a {
+  width: 64px; padding: 8px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: var(--muted); text-decoration: none; border-radius: 12px; transition: color .15s, background .15s;
+}
+.links a span { font-size: 10.5px; font-weight: 500; letter-spacing: 0.01em; }
+.links a:hover, .links a:focus-visible { color: var(--pink); background: var(--pill); outline: none; }
+.links svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.links svg .solid { fill: currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .folder { animation: drop .5s cubic-bezier(.2,.8,.3,1.2) both; }
+  .f-archive { animation-delay: .05s } .f-douyin { animation-delay: .12s } .f-profile { animation-delay: .19s }
+  .f-guide { animation-delay: .26s } .f-short { animation-delay: .33s } .f-soon { animation-delay: .40s }
+  @keyframes drop { from { opacity: 0; transform: translateY(-10px) scale(.92); } }
+}
+</style>
 </head>
 <body>
-<main style="max-width:640px;margin:0 auto;padding:48px 20px;font-family:'Pretendard',-apple-system,sans-serif;line-height:1.7;">
-<h1 style="font-size:18px;margin-bottom:12px;">주익연(周翊然) 아카이브</h1>
-<p style="font-size:14px;color:#555;">중국 배우 겸 레이서 주익연의 웨이보 초화 게시물과 팬 댓글 답장을 한국어로 번역해 모아둔 팬 아카이브입니다. 2022년부터의 기록을 월별로 정리하고 있습니다.</p>
-<ul style="font-size:14px;margin-top:20px;padding-left:18px;">
-<li><a href="archive" style="color:#F0577F;">웨이보 초화 번역 아카이브</a></li>
-<li><a href="douyin" style="color:#F0577F;">도우인 부계 기록</a></li>
-<li><a href="profile" style="color:#F0577F;">프로필과 활동 연표</a></li>
-<li><a href="guide" style="color:#F0577F;">입덕 가이드</a></li>
-</ul>
-</main>
+<div class="screen">
+  <div class="board">
+    <div class="head">
+      <h1 class="title"><span>ZYR</span><span class="s">ARCHIVE</span><span>HOME</span></h1>
+      <p class="credit">©VAz</p>
+    </div>
+
+    <ul class="folders">
+      <li><a class="folder f-archive" href="archive"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">ARCHIVE<small>초화</small></span></a></li>
+      <li><a class="folder f-douyin" href="douyin"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">DOUYIN<small>부계정</small></span></a></li>
+      <li><a class="folder f-profile" href="profile"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">PROFILE</span></a></li>
+      <li><a class="folder f-guide" href="guide"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">GUIDE</span></a></li>
+      <li><a class="folder f-short" href="shortcut"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">SHORTCUT<small>단축어</small></span></a></li>
+      <li><button type="button" class="folder locked f-soon" id="soonFolder" aria-label="준비 중인 폴더"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/><path class="lk" d="M42 44v-6a8 8 0 0 1 16 0v6"/><rect class="lk-body" x="37" y="43" width="26" height="21" rx="4"/></svg><span class="lbl">SOON<small>준비중</small></span></button></li>
+    </ul>
+
+    <section class="sched" id="sched" aria-label="다가오는 일정" hidden>
+      <h2 class="sched-h">Schedule</h2>
+      <ul id="schedNext"></ul>
+      <div class="sched-more" id="schedMore"><div><ul id="schedRest"></ul></div></div>
+      <button type="button" class="sched-tg" id="schedToggle" aria-expanded="false" aria-controls="schedMore" hidden></button>
+    </section>
+  </div>
+
+  <div class="bottom">
+    <nav class="links" aria-label="VAz 링크">
+      <a href="https://spin-spin.com/vazseyo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 9.5l8 5.5 8-5.5"/><path d="M9 6.8V3.5h6v3.3"/></svg>
+        <span>SpinSpin</span>
+      </a>
+      <a href="https://blog.naver.com/vazseyo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Blog</span>
+      </a>
+      <a href="https://www.youtube.com/@vazseyo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.5-2.6z" class="solid"/></svg>
+        <span>YouTube</span>
+      </a>
+      <a href="https://x.com/vazseyo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h4.2l10.8 16h-4.2z"/><path d="M19.3 4l-6.2 7M10.9 13l-6.2 7"/></svg>
+        <span>Twitter</span>
+      </a>
+    </nav>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// 휴대폰이 예전 일정 파일을 기억해 두지 않도록, 날짜를 붙여서 매일 새로 받아옴
+(function () { var n = new Date(); document.write('<script src="data-schedule.js?d=' + n.getFullYear() + (n.getMonth() + 1) + n.getDate() + '"><\/script>'); })();
+</script>
+<script>
+// 다가오는 일정: 오늘부터 30일 안의 일정 중 가장 가까운 하나를 보여주고, 나머지는 '전체 일정 보기'로 펼침.
+// '(N일차)'로 이어지는 일정은 한 줄로 묶음 (12.10 (목) – 12.13 (일)). 일정이 없으면 칸 자체를 숨김.
+(function () {
+  if (typeof scheduleEvents === 'undefined') return;
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var DAY = 864e5, AHEAD = 30;
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function wd(d) { return (d.getMonth() + 1) + '.' + d.getDate() + ' (' + WEEK[d.getDay()] + ')'; }
+  var n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  var list = scheduleEvents.map(function (e) { return { e: e, d: parse(e.date), base: e.title.replace(/\s*\(\d+일차\)\s*$/, '') }; })
+    .sort(function (a, b) { return a.d - b.d || String(a.e.time).localeCompare(String(b.e.time)); });
+  var groups = [];
+  list.forEach(function (x) {
+    var g = groups[groups.length - 1];
+    if (g && g.base === x.base && g.e.category === x.e.category && x.d - g.end === DAY) { g.end = x.d; return; }
+    groups.push({ e: x.e, base: x.base, start: x.d, end: x.d });
+  });
+  var until = new Date(today.getTime() + AHEAD * DAY);
+  var up = groups.filter(function (g) { return g.end >= today && g.start <= until; });
+  if (!up.length) return;
+  function row(g, cls) {
+    var on = g.start <= today && g.end >= today;
+    var label = (g.start - g.end === 0 ? wd(g.start) : wd(g.start) + ' – ' + wd(g.end)) + (g.e.time ? ' · ' + g.e.time : '');
+    return '<li' + (cls ? ' class="' + cls + '"' : '') + '><span class="d">' + (on ? '오늘 · ' : '') + label + '</span><span class="t">' + g.base + '</span></li>';
+  }
+  var box = document.getElementById('sched');
+  document.getElementById('schedNext').innerHTML = row(up[0], 'next');
+  if (up.length > 1) {
+    var rest = up.slice(1), more = document.getElementById('schedMore'), tg = document.getElementById('schedToggle');
+    document.getElementById('schedRest').innerHTML = rest.map(function (g) { return row(g); }).join('');
+    var closedText = '전체 일정 보기 (' + up.length + ')';
+    tg.textContent = closedText; tg.hidden = false;
+    more.inert = true;
+    tg.addEventListener('click', function () {
+      var open = box.classList.toggle('open');
+      tg.setAttribute('aria-expanded', open); tg.textContent = open ? '접기' : closedText;
+      more.inert = !open;
+    });
+  }
+  box.hidden = false;
+})();
+</script>
+<script>
+// 잠긴 폴더를 누르면 안내 문구를 잠깐 보여줌
+(function () {
+  var b = document.getElementById('soonFolder'), t = document.getElementById('toast'), h;
+  b.addEventListener('click', function () {
+    t.textContent = '아직 준비 중이에요';
+    t.classList.add('show');
+    clearTimeout(h); h = setTimeout(function () { t.classList.remove('show'); }, 1800);
+  });
+})();
+</script>
 </body>
 </html>
