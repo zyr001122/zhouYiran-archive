@@ -42,4 +42,12 @@ const scheduleEvents = [
   { date: '2026-10-30', time: '13:00', title: '불상수적성기오 공개', category: 'broadcast' },
   { date: '2026-11-21', time: '', title: 'Over winter 생일 음악회(生日音乐会)', category: 'event' },
   { date: '2026-11-22', time: '', title: '26th Birthday', category: 'event' },
+  { date: '2026-12-10', time: '', title: 'APM 신규 매장 오픈 행사 + 세팡 12시간 내구 레이스 출전 📍말레이시아 (1일차)', category: 'event' },
+  { date: '2026-12-11', time: '', title: 'APM 신규 매장 오픈 행사 + 세팡 12시간 내구 레이스 출전 📍말레이시아 (2일차)', category: 'event' },
+  { date: '2026-12-12', time: '', title: 'APM 신규 매장 오픈 행사 + 세팡 12시간 내구 레이스 출전 📍말레이시아 (3일차)', category: 'event' },
+  { date: '2026-12-13', time: '', title: 'APM 신규 매장 오픈 행사 + 세팡 12시간 내구 레이스 출전 📍말레이시아 (4일차)', category: 'event' },
+  { date: '2026-12-15', time: '', title: '광고 촬영', category: 'shoot' },
+  { date: '2026-12-26', time: '', title: '브랜드 라이브방송', category: 'live' },
+  { date: '2026-12-27', time: '', title: '예능 녹화 (1일차)', category: 'shoot' },
+  { date: '2026-12-28', time: '', title: '예능 녹화 (2일차)', category: 'shoot' },
 ];
