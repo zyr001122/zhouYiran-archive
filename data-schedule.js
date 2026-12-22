@@ -47,7 +47,9 @@ const scheduleEvents = [
   { date: '2026-12-12', time: '', title: '세팡 12시간 내구 레이스 출전 📍말레이시아 (3일차)', category: 'event' },
   { date: '2026-12-13', time: '', title: '세팡 12시간 내구 레이스 출전 📍말레이시아 (4일차)', category: 'event' },
   { date: '2026-12-15', time: '', title: '광고 촬영', category: 'shoot' },
+  { date: '2026-12-22', time: '', title: 'Tmall 오프라인 행사 📍장백산', category: 'event' },
   { date: '2026-12-26', time: '', title: '브랜드 라이브방송', category: 'live' },
   { date: '2026-12-27', time: '', title: '예능 녹화 (1일차)', category: 'shoot' },
   { date: '2026-12-28', time: '', title: '예능 녹화 (2일차)', category: 'shoot' },
+  { date: '2026-12-31', time: '', title: '연회행사 📍광저우', category: 'event' },
 ];
