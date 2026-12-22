@@ -11,11 +11,11 @@ const posts_202612 = [
         id: 26120101,
         username: "祈川十里春",
         originalText: "哥哥冬至快乐！长白山今天是不是超冷",
-        translatedText: "오빠 동지 잘 보내! 오늘 백두산 엄청 춥지?",
+        translatedText: "오빠 동지 잘 보내! 오늘 장백산 엄청 춥지?",
         images: ["images/2612-changbai-1.jpg"],
         actorReply: {
           originalText: "其实还好",
-          translatedText: "사실 괜찮아"
+          translatedText: "생각보다 괜찮았아"
         }
       },
       {
@@ -26,7 +26,7 @@ const posts_202612 = [
         images: ["images/2612-dumpling-1.jpg"],
         actorReply: {
           originalText: "好好好",
-          translatedText: "그래그래그래"
+          translatedText: "응응응"
         }
       },
       {
@@ -37,14 +37,14 @@ const posts_202612 = [
         images: ["images/2612-cos-tree-1.jpg"],
         actorReply: {
           originalText: "是的啊",
-          translatedText: "응 맞아"
+          translatedText: "마자"
         }
       },
       {
         id: 26120104,
         username: "落日屿橘",
         originalText: "提问！头发漂过之后现在还好嘛 好吧很伤头发但真的很好看🥰🫶🏻",
-        translatedText: "질문! 탈색하고 나서 머리카락은 좀 괜찮아? 머릿결은 많이 상하지만 진짜 예쁘긴 해🥰🫶🏻",
+        translatedText: "질문! 탈색하고 나서 머리카락은 좀 괜찮아? 머릿결은 많이 상하긴 하겠지만 진짜 예쁘긴 해🥰🫶🏻",
         images: [],
         actorReply: {
           originalText: "头发更硬了",
@@ -57,10 +57,9 @@ const posts_202612 = [
         originalText: "哥哥看雪人！⛄️哈哈哈哈",
         translatedText: "오빠 눈사람 봐봐!⛄️ㅋㅋㅋㅋ",
         images: ["images/2612-broken-snowman-1.jpg"],
-        note: "战损版은 전투로 망가지고 다친 모습의 버전을 뜻하는 말",
         actorReply: {
           originalText: "战损版 哈哈哈哈哈哈哈哈",
-          translatedText: "전투 치르고 온 버전ㅋㅋㅋㅋㅋㅋㅋㅋ"
+          translatedText: "전투 치르고 왔네ㅋㅋㅋㅋㅋㅋㅋㅋ"
         }
       },
       {
@@ -94,7 +93,7 @@ const posts_202612 = [
         note: "사진 속 글: 오늘 오빠가 나한테 답장해 주게 해 주면 안 될까.. 제발",
         actorReply: {
           originalText: "好的好的",
-          translatedText: "알았어 알았어"
+          translatedText: "그래 알았어"
         }
       },
       {
@@ -116,7 +115,7 @@ const posts_202612 = [
         images: ["images/2612-unique-snowman-1.jpg"],
         actorReply: {
           originalText: "很别致 哈哈哈",
-          translatedText: "아주 독특하네 ㅋㅋㅋ"
+          translatedText: "엄청 독특하네 ㅋㅋㅋ"
         }
       },
       {
@@ -145,7 +144,7 @@ const posts_202612 = [
         id: 26120113,
         username: "落日屿橘",
         originalText: "你认可这个老钱笑嘛",
-        translatedText: "이 올드머니 웃음 인정해?",
+        translatedText: "회장님 웃음이라는 거 인정해?",
         images: ["images/2612-oldmoney-1.jpg"],
         actorReply: {
           originalText: "不认可",
@@ -156,7 +155,7 @@ const posts_202612 = [
         id: 26120114,
         username: "翊梦璇影",
         originalText: "老公，你还记得微博能发语音吗？好久没听到了！能不能来段冬至祝福",
-        translatedText: "여보 웨이보에 음성 보낼 수 있는 거 아직 기억해? 못 들은 지 너무 오래됐어! 동지 인사 한마디 해주면 안 돼?",
+        translatedText: "여보 웨이보에 음성 보낼 수 있는 거 기억하고 있어? 못 들은 지 너무 오래됐는데! 동지 인사 한마디 해주면 안 돼?",
         images: ["images/2612-voice-request-1.jpg"],
         actorReply: {
           originalText: "冬至快乐",
@@ -166,12 +165,12 @@ const posts_202612 = [
       {
         id: 26120115,
         username: "翊糕炸脆周-tz",
-        originalText: "快看我的雪人⛄️@周翊然Tz",
-        translatedText: "내 눈사람 빨리 봐봐⛄️ @周翊然Tz",
+        originalText: "快看我的雪人⛄️",
+        translatedText: "내 눈사람 빨리 봐봐⛄️",
         images: ["images/2612-fancy-snowman-1.jpg"],
         actorReply: {
           originalText: "这是评论区 最精致的雪人",
-          translatedText: "댓글 중에서 제일 정교한 눈사람이네"
+          translatedText: "댓글 중에 제일 정교한 눈사람이네"
         }
       },
       {
@@ -180,7 +179,6 @@ const posts_202612 = [
         originalText: "哥哥你知道这个场景特别像误入狼窝的羔羊吗反复洗脑哄骗",
         translatedText: "오빠 이 장면 꼭 늑대 소굴에 잘못 들어간 어린 양 같은 거 알아? 계속 세뇌하면서 살살 꼬드기잖아",
         images: ["images/2612-lamb-1.jpg"],
-        note: "사진 속 대사: 스태프: 네 실력을 믿어야지 / 스태프: 세상에 〈Boyfriend〉까지 췄잖아 / 스태프: 못 해낼 게 뭐가 있어요 사장님",
         actorReply: {
           originalText: "[淡淡的]",
           translatedText: "[淡淡的]"
@@ -194,7 +192,7 @@ const posts_202612 = [
         images: ["images/2612-laugh-1.jpg"],
         actorReply: {
           originalText: "我们在比 谁笑得更自然",
-          translatedText: "누가 더 자연스럽게 웃나 대결 중이었어"
+          translatedText: "누가 더 자연스럽게 웃는지 대결 중이었어"
         }
       },
       {
@@ -206,19 +204,18 @@ const posts_202612 = [
         note: "중국에서 520은 '사랑해'와 발음이 비슷해서 520위안을 보내며 마음을 표현하는데, 이를 '0원 52번'으로 바꾼 농담",
         actorReply: {
           originalText: "谢谢你啊",
-          translatedText: "참 고맙다"
+          translatedText: "너어무 고맙다"
         }
       },
       {
         id: 26120119,
         username: "忙内专家",
         originalText: "人 我的小猫在等你的回复",
-        translatedText: "인간 우리 집 고양이가 너의 답장을 기다리고 있다",
+        translatedText: "인간아 우리 집 고양이가 너의 답장을 기다리고 있다",
         images: ["images/2612-cat-waiting-1.jpg"],
-        note: "고양이가 사람을 \"인간\"이라고 부르는 말투의 밈",
         actorReply: {
           originalText: "猫 人在这",
-          translatedText: "고양이 인간 여기 있다"
+          translatedText: "고양이씨 인간 여기 있습니다"
         }
       },
       {
@@ -237,7 +234,7 @@ const posts_202612 = [
         images: ["images/2612-couple-photo-1.jpg"],
         actorReply: {
           originalText: "好朋友拍照模版",
-          translatedText: "절친끼리 사진 찍을 때 쓰는 포즈야"
+          translatedText: "절친끼리 사진 찍을 때 쓰는 포즈"
         }
       },
       {
@@ -256,7 +253,7 @@ const posts_202612 = [
         images: ["images/2612-scorpio-1.jpg"],
         actorReply: {
           originalText: "没有占有欲不算天蝎男",
-          translatedText: "소유욕 없으면 전갈자리 남자 아니지"
+          translatedText: "소유욕 없으면 전갈자리 남자가 아니지"
         }
       },
       {
