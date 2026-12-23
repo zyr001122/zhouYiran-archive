@@ -15,7 +15,7 @@ const posts_202612 = [
         images: ["images/2612-changbai-1.jpg"],
         actorReply: {
           originalText: "其实还好",
-          translatedText: "생각보다 괜찮았아"
+          translatedText: "생각보다 괜찮았어"
         }
       },
       {
@@ -37,7 +37,7 @@ const posts_202612 = [
         images: ["images/2612-cos-tree-1.jpg"],
         actorReply: {
           originalText: "是的啊",
-          translatedText: "마자"
+          translatedText: "맞엉"
         }
       },
       {
@@ -88,7 +88,7 @@ const posts_202612 = [
         id: 26120108,
         username: "困困小然z",
         originalText: "我的愿望！@周翊然Tz",
-        translatedText: "내 소원! @周翊然Tz",
+        translatedText: "내 소원! ",
         images: ["images/2612-mywish-1.jpg"],
         note: "사진 속 글: 오늘 오빠가 나한테 답장해 주게 해 주면 안 될까.. 제발",
         actorReply: {
