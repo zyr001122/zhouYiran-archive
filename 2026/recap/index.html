@@ -155,6 +155,7 @@ const QT=/[?&]qt\b/.test(location.search)?'https://x.com/erermzz/status/21330378
 $('#tw').onclick=async()=>{if(!out)return;const h=$('#me .hint'),u='https://x.com/intent/post?text='+encodeURIComponent(TW);let ok=false;
 try{await Promise.race([navigator.clipboard.write([new ClipboardItem({'image/png':png})]),new Promise((_,n)=>setTimeout(n,900))]);ok=true}catch{}
 h.textContent='';
+if(ios&&!window.claude?.use){const g=document.createElement('a');g.href='twitter://post?message='+encodeURIComponent(TW);document.body.append(g);g.click();g.remove();const l=document.createElement('a');l.href=u;l.textContent='X 앱이 열리지 않으면 여기를 눌러 주세요';l.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:3px';h.replaceChildren(l);return}
 if(!window.claude?.use&&matchMedia('(pointer:coarse)').matches){location.href=u;return}
 const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 $('#ed').onclick=()=>go(1);
