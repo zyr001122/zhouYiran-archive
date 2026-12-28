@@ -124,7 +124,7 @@ button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .folder { animation: drop .5s cubic-bezier(.2,.8,.3,1.2) both; }
   .f-archive { animation-delay: .05s } .f-douyin { animation-delay: .12s } .f-profile { animation-delay: .19s }
-  .f-guide { animation-delay: .26s } .f-short { animation-delay: .33s } .f-soon { animation-delay: .40s }
+  .f-guide { animation-delay: .26s } .f-short { animation-delay: .33s } .f-recap { animation-delay: .40s }
   @keyframes drop { from { opacity: 0; transform: translateY(-10px) scale(.92); } }
 }
 </style>
@@ -143,7 +143,7 @@ button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
       <li><a class="folder f-profile" href="profile"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">PROFILE</span></a></li>
       <li><a class="folder f-guide" href="guide"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">GUIDE</span></a></li>
       <li><a class="folder f-short" href="shortcut"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">SHORTCUT<small>단축어</small></span></a></li>
-      <li><button type="button" class="folder locked f-soon" id="soonFolder" aria-label="준비 중인 폴더"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/><path class="lk" d="M42 44v-6a8 8 0 0 1 16 0v6"/><rect class="lk-body" x="37" y="43" width="26" height="21" rx="4"/></svg></button></li>
+      <li><a class="folder f-recap" href="2026/"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="fb" d="M0 8q0-6 6-6h27q3 0 5 2l5 5h51q6 0 6 6v55q0 6-6 6H6q-6 0-6-6z"/><path class="ff" d="M0 19q0-5 5-5h90q5 0 5 5v51q0 6-6 6H6q-6 0-6-6z"/></svg><span class="lbl">2026 RECAP<small>연말결산</small></span></a></li>
     </ul>
 
     <section class="sched" id="sched" aria-label="다가오는 일정" hidden>
@@ -175,7 +175,6 @@ button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
     </nav>
   </div>
 </div>
-<div class="toast" id="toast" role="status"></div>
 <script>
 // 휴대폰이 예전 일정 파일을 기억해 두지 않도록, 날짜를 붙여서 매일 새로 받아옴
 (function () { var n = new Date(); document.write('<script src="data-schedule.js?d=' + n.getFullYear() + (n.getMonth() + 1) + n.getDate() + '"><\/script>'); })();
@@ -221,17 +220,6 @@ button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
     });
   }
   box.hidden = false;
-})();
-</script>
-<script>
-// 잠긴 폴더를 누르면 안내 문구를 잠깐 보여줌
-(function () {
-  var b = document.getElementById('soonFolder'), t = document.getElementById('toast'), h;
-  b.addEventListener('click', function () {
-    t.textContent = '아직 준비 중이에요';
-    t.classList.add('show');
-    clearTimeout(h); h = setTimeout(function () { t.classList.remove('show'); }, 1800);
-  });
 })();
 </script>
 </body>
