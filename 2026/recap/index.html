@@ -138,8 +138,8 @@ const u=c.toDataURL('image/jpeg',.92),im=new Image;im.src=u;im.width=W;im.height
 const bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<a.length;i++)a[i]=bin.charCodeAt(i);out=new Blob([a],{type:'image/jpeg'});png=new Promise(y=>c.toBlob(y,'image/png'));$('#sv').disabled=false;$('#tw').disabled=false;hint.textContent='트윗 창에 이미지를 붙여넣거나 저장한 이미지를 넣어 주세요'}
 catch(e){if(id===run)hint.textContent='이미지를 만들지 못했습니다 인터넷 연결을 확인하고 새로고침해 주세요'}}
 document.querySelectorAll('[name=fm]').forEach(r=>r.onchange=()=>{st.f=r.value;save();make()});
-const TW='나의 2026 익연 리캡 🩷\n#주익연 #周翊然 #ZYRin2026',TU='https://zyr-tz.com/2026/recap/';
-$('#tw').onclick=async()=>{if(!out)return;const h=$('#me .hint'),u='https://x.com/intent/post?text='+encodeURIComponent(TW)+'&url='+encodeURIComponent(TU);let ok=false;
+const TW='#주익연 2026 (RECAP*)\n올해 나의 최애 익연이는?';
+$('#tw').onclick=async()=>{if(!out)return;const h=$('#me .hint'),u='https://x.com/intent/post?text='+encodeURIComponent(TW);let ok=false;
 try{await Promise.race([navigator.clipboard.write([new ClipboardItem({'image/png':png})]),new Promise((_,n)=>setTimeout(n,900))]);ok=true}catch{}
 h.textContent=ok?'이미지를 복사했어요 트윗 창에 붙여넣기 하세요':'이미지 저장을 누른 뒤 트윗에 넣어 주세요';
 if(!window.claude?.use&&matchMedia('(pointer:coarse)').matches){location.href=u;return}
