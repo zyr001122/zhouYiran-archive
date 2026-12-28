@@ -277,5 +277,5 @@ setTimeout(()=>R.classList.remove('wait'),800);
 await Promise.race([q[1].finished,new Promise(y=>setTimeout(y,950))]);reveal();q.forEach(x=>x.cancel())};
 yes.onclick=open;
 no.onclick=()=>{if(busy||tries>1)return;tries++;pic(tries);if(!calm)C.animate({transform:['none','translateX(-11px) rotate(-1.5deg)','translateX(11px) rotate(1.5deg)','translateX(-8px)','translateX(8px)','none']},{duration:420});
-if(tries===1){T.textContent='Are you sure? 🥺';M.textContent='zrzrzryyy made this just for you';no.textContent='Still no'}else{T.textContent='Too late!';M.textContent='It’s already on its way 💌';setTimeout(open,900)}};
+if(tries===1){T.textContent='Are you sure? 😬';M.textContent='zrzrzryyy made this just for you';no.textContent='Still no'}else{T.textContent='Too late!';M.textContent='It’s already on its way 💌';setTimeout(open,900)}};
 document.querySelectorAll('.again').forEach(b=>b.onclick=show);if(D.hidden)init();else{show();const g=()=>setTimeout(()=>{if(!busy)init()},400);document.readyState==='complete'?g():addEventListener('load',g,{once:true})}}</script></body></html>
