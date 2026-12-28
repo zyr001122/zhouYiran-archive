@@ -129,8 +129,9 @@ h2,.yr h2,.wk h2,.sg h3.h2{font-size:clamp(34px,5.6vw,50px);font-weight:650;lett
 
 .go2{margin-top:28px}.go2 a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:28px;background:#F7A4B8;color:#221319;font-size:18px;font-weight:600;text-decoration:none}@media(max-width:600px){.go2 a{width:100%}}@media(min-width:900px){.y3{grid-template-columns:repeat(4,1fr)}}.ch{padding-block:72px}.ch .mh{margin-bottom:0}.ch .mh h2{flex:1}.ch .lead{margin:10px 0 22px;font-size:13px;line-height:1.6;color:var(--mut)}.ch .yt{aspect-ratio:auto;height:var(--h)}.ch .yt::after{left:10px;bottom:10px;width:36px;height:36px}.ch .yt::before{left:23px;bottom:21px;width:12px;height:14px}.ch .row .yt img{width:100%;height:100%;object-fit:cover}
 .dy{width:324px;max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;color:#fff}.dy::backdrop{background:#17111acc}.dy div{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 6px 0 16px;font-size:13px}.dy a{color:#fff}.dy button{min-width:44px;height:44px;padding:0 10px;border:0;background:none;color:#fff;font:inherit;cursor:pointer}.dy iframe{display:block;width:324px;height:672px;border:0}
-.io blockquote,.io .src,.io .me{animation:up .7s 1.35s cubic-bezier(.2,.8,.2,1) backwards}
-.io .src{animation-delay:1.55s}.io .me{animation-delay:1.75s}
+.bd .bi,.bd .wd,.io blockquote,.io .src,.io .me{animation:soft 1.2s cubic-bezier(.25,.5,.3,1) backwards;will-change:transform,opacity}
+@keyframes soft{from{opacity:0;transform:translateY(22px)}}
+.io blockquote{animation-delay:1.5s}.io .src{animation-delay:1.7s}.io .me{animation-delay:1.9s}
 .wait .io>*{animation-play-state:paused!important}
 .edit .io>*{animation:none}
 @media(prefers-reduced-motion:reduce){.io>*{animation:none!important}}
@@ -261,12 +262,13 @@ const R=document.documentElement,D=document.getElementById('drop'),C=D.querySele
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rest=[...document.body.children].filter(e=>e!==D&&!/SCRIPT|DIALOG/.test(e.tagName)),t0=T.textContent,m0=M.innerHTML;
 let tries=0,busy=false,booted=false;
 const show=()=>{tries=0;busy=false;const z=document.querySelectorAll('.bd .bi,.bd .wd,.io>*');z.forEach(e=>e.style.animationName='none');document.body.offsetWidth;z.forEach(e=>e.style.animationName='');T.textContent=t0;M.innerHTML=m0;no.textContent='Decline';D.style.cssText=C.style.cssText='';D.hidden=false;R.classList.add('lock','wait');rest.forEach(e=>e.inert=true);R.style.scrollBehavior='auto';scrollTo(0,0);R.style.scrollBehavior='';yes.focus({preventScroll:true,focusVisible:false})};
-const reveal=()=>{D.hidden=true;R.classList.remove('lock','wait');rest.forEach(e=>e.inert=false);try{localStorage.setItem('zyrdrop','1')}catch{}if(!booted){booted=true;boot()}};
+const init=()=>{if(!booted){booted=true;boot()}};
+const reveal=()=>{D.hidden=true;R.classList.remove('lock','wait');rest.forEach(e=>e.inert=false);try{localStorage.setItem('zyrdrop','1')}catch{}init()};
 const open=async()=>{if(busy)return;busy=true;if(calm)return reveal();
 const q=[C.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-90px) scale(.88)'}],{duration:480,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}),D.animate([{opacity:1},{opacity:0}],{duration:520,delay:330,easing:'ease-in-out',fill:'both'})];
-setTimeout(()=>R.classList.remove('wait'),620);
+setTimeout(()=>R.classList.remove('wait'),800);
 await Promise.race([q[1].finished,new Promise(y=>setTimeout(y,950))]);reveal();q.forEach(x=>x.cancel())};
 yes.onclick=open;
 no.onclick=()=>{if(busy)return;tries++;if(!calm)C.animate({transform:['none','translateX(-11px) rotate(-1.5deg)','translateX(11px) rotate(1.5deg)','translateX(-8px)','translateX(8px)','none']},{duration:420});
 if(tries===1){T.textContent='Are you sure? 🥺';M.textContent='ZYR made this just for you';no.textContent='Still no'}else{T.textContent='Too late!';M.textContent='It’s already on its way 💌';setTimeout(open,900)}};
-document.querySelectorAll('.again').forEach(b=>b.onclick=show);if(D.hidden){booted=true;boot()}else show()}</script></body></html>
+document.querySelectorAll('.again').forEach(b=>b.onclick=show);if(D.hidden)init();else{show();const g=()=>setTimeout(()=>{if(!busy)init()},400);document.readyState==='complete'?g():addEventListener('load',g,{once:true})}}</script></body></html>
