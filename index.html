@@ -101,6 +101,7 @@ button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
 .sched-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
 .sched-more > div { overflow: hidden; }
 .sched-more ul { padding-top: 14px; }
+.sched-note { margin: 14px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
 .sched.open .sched-more { grid-template-rows: 1fr; }
 .sched-tg { margin-top: 10px; background: none; border: 0; padding: 4px 10px; font: inherit; font-size: 11px; font-weight: 500; color: var(--muted); cursor: pointer; }
 .sched-tg::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 2px 6px; border: solid currentColor; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); transition: transform .3s ease; }
@@ -151,7 +152,7 @@ button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
     <section class="sched" id="sched" aria-label="다가오는 일정" hidden>
       <h2 class="sched-h">Schedule</h2>
       <ul id="schedNext"></ul>
-      <div class="sched-more" id="schedMore"><div><ul id="schedRest"></ul></div></div>
+      <div class="sched-more" id="schedMore"><div><ul id="schedRest"></ul><p class="sched-note" id="schedNote" hidden></p></div></div>
       <button type="button" class="sched-tg" id="schedToggle" aria-expanded="false" aria-controls="schedMore" hidden></button>
     </section>
   </div>
@@ -212,6 +213,9 @@ button.folder { border: 0; background: none; font: inherit; cursor: pointer; }
   if (up.length > 1) {
     var rest = up.slice(1), more = document.getElementById('schedMore'), tg = document.getElementById('schedToggle');
     document.getElementById('schedRest').innerHTML = rest.map(function (g) { return row(g); }).join('');
+    if (typeof scheduleNote !== 'undefined' && scheduleNote.text && today <= parse(scheduleNote.until)) {
+      var nt = document.getElementById('schedNote'); nt.textContent = '* ' + scheduleNote.text; nt.hidden = false;
+    }
     var closedText = '전체 일정 보기 (' + up.length + ')';
     tg.textContent = closedText; tg.hidden = false;
     more.inert = true;

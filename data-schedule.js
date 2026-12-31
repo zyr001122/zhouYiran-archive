@@ -52,4 +52,16 @@ const scheduleEvents = [
   { date: '2026-12-27', time: '', title: '예능 녹화 (1일차)', category: 'shoot' },
   { date: '2026-12-28', time: '', title: '예능 녹화 (2일차)', category: 'shoot' },
   { date: '2026-12-31', time: '', title: '후난위성 과년만회 📍광저우', category: 'event' },
+  { date: '2027-01-01', time: '', title: '元旦快乐🎤 (샤이팅 콘서트 게스트)', category: 'event' },
+  { date: '2027-01-04', time: '', title: '잡지 촬영', category: 'shoot' },
+  { date: '2027-01-06', time: '', title: '브랜드 행사 📍상하이', category: 'event' },
+  { date: '2027-01-12', time: '', title: '브랜드 행사 📍상하이', category: 'event' },
+  { date: '2027-01-13', time: '', title: '라이브 방송', category: 'live' },
+  { date: '2027-01-16', time: '', title: '웨이보의 밤', category: 'event' },
+  { date: '2027-01-20', time: '', title: '브랜드 행사', category: 'event' },
+  { date: '2027-01-24', time: '', title: '비즈니스 행사 📍선전', category: 'event' },
+  { date: '2027-01-30', time: '', title: '비즈니스 행사 📍항저우', category: 'event' },
 ];
+
+// 메인 '전체 일정 보기' 맨 아래에 나오는 안내 (until 날짜까지만 보임, 없으면 text를 비워두면 됨)
+const scheduleNote = { until: '2027-01-31', text: '1월 하순에 새로운 작품 촬영팀에 합류할 예정이며 변동 사항이 있을 경우 별도로 공유하겠습니다' };
